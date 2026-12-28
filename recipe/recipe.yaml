@@ -42,9 +42,6 @@ tests:
       python_version:
         - ${{ python_min }}.*
         - "*"
-  - requirements:
-      run:
-        - python ${{ python_min }}.*
 
 about:
   summary: Python version of Google's Causal Impact model on top of Tensorflow Probability.
