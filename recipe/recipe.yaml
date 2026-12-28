@@ -1,0 +1,55 @@
+schema_version: 1
+
+context:
+  name: tfcausalimpact
+  version: "0.0.19"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/tfcausalimpact-${{ version }}.tar.gz
+  sha256: a6131cd519a8108c1b71274e12619a184a15a7223035914d8a1e0af349276b53
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - flake8
+    - isort
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - jinja2
+    - pandas >=1.3.5,<=2.2.3
+    - tensorflow >=2.10
+    - tensorflow-probability >=0.18,<=0.25
+    - matplotlib-base
+    # tensorflow-probaility[tf]
+    - tf-keras >=2.10
+
+tests:
+  - python:
+      imports:
+        - causalimpact
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Python version of Google's Causal Impact model on top of Tensorflow Probability.
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/WillianFuks/tfcausalimpact
+  repository: https://github.com/WillianFuks/tfcausalimpact
+
+extra:
+  recipe-maintainers:
+    - thewchan
