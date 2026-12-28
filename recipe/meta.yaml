@@ -38,9 +38,9 @@ test:
   # its metadata as `tfp-nightly`, so pip reports tensorflow-probability as missing.
   # commands:
   #   - pip check
-  # requires:
+  requires:
   #   - pip
-  #   - python {{ python_min }}
+    - python {{ python_min }}
 
 about:
   home: https://github.com/WillianFuks/tfcausalimpact
