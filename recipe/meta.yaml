@@ -34,11 +34,13 @@ requirements:
 test:
   imports:
     - causalimpact
-  commands:
-    - pip check
-  requires:
-    - pip
-    - python {{ python_min }}
+  # pip check is omitted: the conda-forge tensorflow-probability package ships
+  # its metadata as `tfp-nightly`, so pip reports tensorflow-probability as missing.
+  # commands:
+  #   - pip check
+  # requires:
+  #   - pip
+  #   - python {{ python_min }}
 
 about:
   home: https://github.com/WillianFuks/tfcausalimpact
